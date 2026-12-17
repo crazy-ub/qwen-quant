@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">
+  <rect width="760" height="390" fill="white"/>
+  <text x="380" y="34" text-anchor="middle" font-family="sans-serif" font-size="20">Initial GPU Memory Usage (MiB)</text>
+  <line x1="90" y1="320" x2="710" y2="320" stroke="#333"/>
+  <line x1="90" y1="55" x2="90" y2="320" stroke="#333"/>
+  <text x="45" y="325" font-family="sans-serif" font-size="12">0</text>
+  <text x="25" y="60" font-family="sans-serif" font-size="12">81920</text>
+  <line x1="90" y1="55" x2="710" y2="55" stroke="#ddd"/>
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <rect x="125" y="82.1" width="90" height="237.9" fill="#d62728"/>
+    <text x="170" y="72">73207</text><text x="170" y="345">GPU 0 (busy)</text>
+    <rect x="265" y="82.1" width="90" height="237.9" fill="#d62728"/>
+    <text x="310" y="72">73205</text><text x="310" y="345">GPU 1 (busy)</text>
+    <rect x="405" y="320" width="90" height="1" fill="#1f77b4"/>
+    <text x="450" y="305">4</text><text x="450" y="345">GPU 2 (available)</text>
+    <rect x="545" y="320" width="90" height="1" fill="#1f77b4"/>
+    <text x="590" y="305">4</text><text x="590" y="345">GPU 3 (available)</text>
+  </g>
+  <text x="380" y="375" text-anchor="middle" font-family="sans-serif" font-size="12">NVIDIA A100 80GB PCIe; measured before BF16 startup</text>
+</svg>

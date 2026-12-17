@@ -1,0 +1,118 @@
+{
+  "status": "frozen",
+  "artifact_root": "/nas_data/zhouk/qwen-quant",
+  "stage_report_dir": "/home/zhouk/qwen-quant/stage_report",
+  "monitoring": {
+    "enabled": true,
+    "interval_seconds": 5,
+    "gpu_metrics": ["memory", "utilization", "power", "temperature", "clocks"],
+    "raw_format": "jsonl",
+    "charts_required": true
+  },
+  "model": {
+    "path": "/nas_data/models/Qwen/Qwen3.5-9B",
+    "architecture": "Qwen3_5ForConditionalGeneration",
+    "local_revision": "master",
+    "dtype": "bfloat16",
+    "total_weight_bytes": 19306216416,
+    "config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "physical_gpus": [2, 3],
+    "baseline_gpu": 2,
+    "tensor_parallel": 1
+  },
+  "python": {
+    "version": "3.12.15",
+    "environment": "/home/zhouk/qwen-quant/.venv",
+    "manager": "uv 0.13.2"
+  },
+  "inference": {
+    "engine": "vllm",
+    "version": "0.29.0",
+    "transformers_version": "5.27.0",
+    "torch_version": "2.13.0+cu130",
+    "host": "127.0.0.1",
+    "port": 8002,
+    "language_model_only": true,
+    "max_model_len": 262144,
+    "gpu_memory_utilization": 0.9,
+    "prefix_caching": false,
+    "speculative_decoding": false,
+    "mtp": false,
+    "flashinfer_sampler": false,
+    "reasoning_parser": "qwen3"
+  },
+  "evaluation_config": "configs/evaluation.json",
+  "decoding": {
+    "mode": "greedy",
+    "temperature": 0,
+    "top_p": 1,
+    "enable_thinking": true,
+    "fixed_prompt_max_tokens": {
+      "zh_general": 2048,
+      "en_general": 2048,
+      "math": 4096,
+      "code": 4096,
+      "long_context": 2048,
+      "json": 2048
+    }
+  },
+  "calibration": {
+    "seed": 42,
+    "num_samples": 512,
+    "sequence_length": 2048,
+    "padding": false,
+    "domain_counts": {
+      "zh": 154,
+      "en": 154,
+      "math": 102,
+      "code": 102
+    },
+    "domain_seeds": {
+      "zh": 4201,
+      "en": 4202,
+      "math": 4203,
+      "code": 4204
+    },
+    "shuffle_seed": 42,
+    "input_format": "chat_template",
+    "enable_thinking": true
+  },
+  "quantization": {
+    "tool": "llmcompressor",
+    "version": "0.15.0",
+    "environment": "/home/zhouk/qwen-quant/.venv-ptq",
+    "transformers_version": "5.21.0",
+    "torch_version": "2.13.0",
+    "format": "compressed-tensors",
+    "targets": "language_model Linear layers",
+    "layer_manifest": "configs/layer_manifest.json",
+    "quantized_tensor_count": 248,
+    "ignore": [
+      "visual encoder",
+      "Embedding",
+      "LM Head",
+      "Norm",
+      "KV Cache",
+      "GDN/Mamba state",
+      "MTP"
+    ],
+    "weight_algorithm": "GPTQ for data-aware main runs; RTN only for toolchain diagnostics",
+    "weight_group_size": 128,
+    "activation_strategy": "per-token dynamic where applicable",
+    "kv_cache_dtype": "bfloat16",
+    "gdn_mamba_state_dtype": "unchanged"
+  },
+  "performance": {
+    "warmup": true,
+    "rounds": 3,
+    "slo": {
+      "p95_ttft_seconds": 2,
+      "p95_tpot_seconds": 0.1
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="362" viewBox="0 0 980 362">
+<rect width="100%" height="100%" fill="white"/>
+<text x="490" y="32" text-anchor="middle" font-family="sans-serif" font-size="20">Fixed-prompt BF16 Baseline</text>
+<text x="480" y="60" text-anchor="middle" font-family="sans-serif" font-size="13">Elapsed seconds (blue) and output tokens (green)</text>
+<text x="145" y="106" text-anchor="end" font-family="sans-serif" font-size="13">zh_general</text>
+<rect x="160" y="90" width="238.0" height="18" fill="#1f77b4"/>
+<text x="403.0" y="104" font-family="sans-serif" font-size="12">14.76s</text>
+<rect x="650" y="90" width="118.7" height="18" fill="#2ca02c"/>
+<text x="773.7" y="104" font-family="sans-serif" font-size="12">1261</text>
+<text x="145" y="148" text-anchor="end" font-family="sans-serif" font-size="13">en_general</text>
+<rect x="160" y="132" width="360.0" height="18" fill="#1f77b4"/>
+<text x="525.0" y="146" font-family="sans-serif" font-size="12">22.32s</text>
+<rect x="650" y="132" width="180.0" height="18" fill="#2ca02c"/>
+<text x="835.0" y="146" font-family="sans-serif" font-size="12">1912</text>
+<text x="145" y="190" text-anchor="end" font-family="sans-serif" font-size="13">math</text>
+<rect x="160" y="174" width="277.0" height="18" fill="#1f77b4"/>
+<text x="442.0" y="188" font-family="sans-serif" font-size="12">17.17s</text>
+<rect x="650" y="174" width="138.5" height="18" fill="#2ca02c"/>
+<text x="793.5" y="188" font-family="sans-serif" font-size="12">1471</text>
+<text x="145" y="232" text-anchor="end" font-family="sans-serif" font-size="13">code</text>
+<rect x="160" y="216" width="230.1" height="18" fill="#1f77b4"/>
+<text x="395.1" y="230" font-family="sans-serif" font-size="12">14.26s</text>
+<rect x="650" y="216" width="114.9" height="18" fill="#2ca02c"/>
+<text x="769.9" y="230" font-family="sans-serif" font-size="12">1220</text>
+<text x="145" y="274" text-anchor="end" font-family="sans-serif" font-size="13">long_context</text>
+<rect x="160" y="258" width="207.0" height="18" fill="#1f77b4"/>
+<text x="372.0" y="272" font-family="sans-serif" font-size="12">12.83s</text>
+<rect x="650" y="258" width="99.6" height="18" fill="#2ca02c"/>
+<text x="754.6" y="272" font-family="sans-serif" font-size="12">1058</text>
+<text x="145" y="316" text-anchor="end" font-family="sans-serif" font-size="13">json</text>
+<rect x="160" y="300" width="118.1" height="18" fill="#1f77b4"/>
+<text x="283.1" y="314" font-family="sans-serif" font-size="12">7.32s</text>
+<rect x="650" y="300" width="58.7" height="18" fill="#2ca02c"/>
+<text x="713.7" y="314" font-family="sans-serif" font-size="12">624</text>
+</svg>

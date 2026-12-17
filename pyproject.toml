@@ -1,0 +1,20 @@
+[project]
+name = "qwen-quant"
+version = "0.1.0"
+description = "Reproducible PTQ and evaluation experiments for Qwen3.5-9B"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.2.0",
+    "lm-eval>=0.4.13",
+    "openai>=3.72.0",
+    "transformers==5.27.0",
+    "vllm==0.29.0",
+]
+
+[project.scripts]
+qwen-quant = "qwen_quant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.2,<0.14.0"]
+build-backend = "uv_build"

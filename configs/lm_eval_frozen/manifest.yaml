@@ -1,0 +1,41 @@
+wikitext:
+  source: wikitext
+  revised_configs:
+  - wikitext/wikitext.yaml
+mmlu_pro:
+  source: leaderboard/mmlu_pro
+  revised_configs:
+  - leaderboard/mmlu_pro/mmlu_pro.yaml
+ceval-valid:
+  source: ceval
+  revised_configs: []
+cmmlu:
+  source: cmmlu
+  revised_configs: []
+ifeval:
+  source: ifeval
+  revised_configs:
+  - ifeval/ifeval.yaml
+gsm8k:
+  source: gsm8k
+  revised_configs:
+  - gsm8k/gsm8k.yaml
+  - gsm8k/gsm8k-cot-zeroshot.yaml
+  - gsm8k/gsm8k-cot.yaml
+  - gsm8k/gsm8k-cot-llama.yaml
+minerva_math500:
+  source: minerva_math
+  revised_configs:
+  - minerva_math/minerva_math500.yaml
+humaneval:
+  source: humaneval
+  revised_configs:
+  - humaneval/humaneval.yaml
+mbpp:
+  source: mbpp
+  revised_configs:
+  - mbpp/mbpp.yaml
+  - mbpp/mbpp_instruct.yaml
+ruler:
+  source: ruler
+  revised_configs: []

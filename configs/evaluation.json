@@ -1,0 +1,56 @@
+{
+  "status": "frozen",
+  "framework": "lm-eval",
+  "version": "0.4.13",
+  "model_backend": "vllm",
+  "decoding": {
+    "temperature": 0,
+    "top_p": 1,
+    "enable_thinking": true
+  },
+  "tasks": {
+    "language_modeling": ["wikitext", "c4_fixed_subset"],
+    "knowledge_reasoning": ["mmlu_pro"],
+    "chinese": ["ceval-valid", "cmmlu"],
+    "instruction_following": ["ifeval"],
+    "math": ["gsm8k", "minerva_math500"],
+    "code": ["humaneval", "mbpp"],
+    "long_context": ["ruler"]
+  },
+  "limits": null,
+  "dataset_revisions": {
+    "wikitext": {"dataset": "EleutherAI/wikitext_document_level", "revision": "647234772b9554e208af6c826f23b99e3cac88c8"},
+    "mmlu_pro": {"dataset": "TIGER-Lab/MMLU-Pro", "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be"},
+    "ceval-valid": {"dataset": "ceval/ceval-exam", "revision": "617524a00b307ff6f9933702f724131fe12ca7ce"},
+    "cmmlu": {"dataset": "haonan-li/cmmlu", "revision": "efcc940752ea4a1ea94d2727f11f83858d64fc8e"},
+    "ifeval": {"dataset": "google/IFEval", "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84"},
+    "gsm8k": {"dataset": "openai/gsm8k", "revision": "740312add88f781978c0658806c59bc2815b9866"},
+    "minerva_math500": {"dataset": "HuggingFaceH4/MATH-500", "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"},
+    "humaneval": {"dataset": "openai/openai_humaneval", "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544"},
+    "mbpp": {"dataset": "google-research-datasets/mbpp", "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c"},
+    "c4_fixed_subset": {"dataset": "allenai/c4", "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2"},
+    "ruler": {"generator": "lm-eval==0.4.13 built-in RULER task functions", "task_config_version": "1.0"}
+  },
+  "max_output_tokens": {
+    "default": 512,
+    "instruction_following": 1024,
+    "math": 2048,
+    "code": 1024,
+    "long_context": 1024
+  },
+  "business_evaluation": {
+    "status": "not_provided",
+    "report_separately": true
+  },
+  "required_output_metrics": [
+    "score",
+    "mean_output_tokens",
+    "truncation_rate",
+    "empty_response_rate",
+    "repetition_loop_rate",
+    "garbled_output_rate",
+    "code_executable_rate",
+    "json_valid_rate"
+  ],
+  "notes": "All selected task names were verified in the lm-eval 0.4.13 registry. math500 is registered as minerva_math500. RULER uses the package's versioned synthetic task generators."
+}
