@@ -37,11 +37,13 @@ SOURCES = {
         "split": "train",
     },
     "code": {
-        "path": "bigcode/the-stack-smol",
+        "path": "AI-ModelScope/starcoderdata",
         "name": "python",
-        "revision": "4a6938ce94446f324c6629e7de00ac591710044b",
-        "file": "data/python/data.json",
-        "format": "json",
+        "revision": "5c1ad710131b19be86884837b03d3bca390df768",
+        "file": "python/train-00000-of-00059.parquet",
+        "local_file": "/nas_data/zhouk/qwen-quant/datasets/starcoderdata/python/train-00000-of-00059.parquet",
+        "expected_sha256": "407cf6628d01fe2da72ac301d669fc99a75b223a1defe71a48ab583dcb047c70",
+        "format": "parquet",
         "split": "train",
     },
 }
@@ -56,6 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--sequence-length", type=int, default=2048)
     parser.add_argument("--limit-per-domain", type=int)
+    parser.add_argument("--domains", nargs="+", choices=list(SOURCES))
     parser.add_argument("--shuffle-buffer", type=int, default=1000)
     return parser.parse_args()
 
@@ -93,12 +96,18 @@ def domain_samples(
     seen_hashes: set[str],
 ) -> tuple[list[dict], dict]:
     source = SOURCES[domain]
-    local_file = hf_hub_download(
-        repo_id=source["path"],
-        repo_type="dataset",
-        revision=source["revision"],
-        filename=source["file"],
-    )
+    if "local_file" in source:
+        local_file = source["local_file"]
+        actual_hash = sha256_file(Path(local_file))
+        if actual_hash != source["expected_sha256"]:
+            raise ValueError(f"{domain}: unexpected source hash {actual_hash}")
+    else:
+        local_file = hf_hub_download(
+            repo_id=source["path"],
+            repo_type="dataset",
+            revision=source["revision"],
+            filename=source["file"],
+        )
     stream = load_dataset(
         source["format"],
         data_files=local_file,
@@ -186,6 +195,7 @@ def main() -> None:
     counts = {
         domain: args.limit_per_domain if args.limit_per_domain is not None else count
         for domain, count in DEFAULT_COUNTS.items()
+        if args.domains is None or domain in args.domains
     }
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     total = sum(counts.values())
@@ -202,8 +212,8 @@ def main() -> None:
     all_samples = []
     domain_stats = {}
     seen_hashes = set()
-    for offset, (domain, count) in enumerate(counts.items(), start=1):
-        domain_seed = args.seed * 100 + offset
+    for domain, count in counts.items():
+        domain_seed = args.seed * 100 + list(DEFAULT_COUNTS).index(domain) + 1
         print(f"[{domain}] generating {count} sequences with seed={domain_seed}", flush=True)
         samples, stats = domain_samples(
             domain,

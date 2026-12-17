@@ -16,8 +16,9 @@
 - 阶段 0 已完成，报告为 `stage_report/stage0.md`。
 - 阶段 1 正在进行：固定 prompt 和完整 WikiText2 已完成；完整 WikiText2 word PPL 为 9.6059。
 - GSM8K 已完成：strict-match 61.71%，flexible-extract 42.00%；解析差异待分析。
-- MMLU-Pro 正在物理 2 号卡运行；校准小样本正在下载/生成。
+- MMLU-Pro 正在物理 2 号卡运行。校准小样本的中文、英文、数学已成功；代码域从受限的 `bigcode/the-stack-smol` 切换为 ModelScope `AI-ModelScope/starcoderdata` 固定 revision，分片正在下载。
 - MATH-500 已完成：math_verify 38.40%，exact_match 16.80%；首次缺少 math 依赖的失败日志已保留，tmux 重跑成功。
+- IFEval 首次因缺少 `langdetect` 失败，补齐 IFEval 依赖后正在用 tmux 重跑。
 - Git 使用 `test` 分支，完成每个阶段或独立部分后提交并通过 SSH 推送。
 
 本文件是持续更新的项目状态入口。每完成一个阶段、重要子任务或关键故障修复，都更新当前状态、产物路径和下一步，不要只更新阶段报告。
