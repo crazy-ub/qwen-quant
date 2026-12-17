@@ -70,7 +70,7 @@ def extract_text(domain: str, example: dict) -> str:
 
 def clean_text(text: str) -> str | None:
     text = text.replace("\x00", "").strip()
-    if len(text) < 32 or text.count("") / len(text) > 0.01:
+    if len(text) < 32 or text.count(chr(0xFFFD)) / len(text) > 0.01:
         return None
     return text
 
