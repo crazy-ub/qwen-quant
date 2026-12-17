@@ -1,8 +1,12 @@
 task: mbpp
-dataset_path: google-research-datasets/mbpp
+dataset_path: parquet
 dataset_kwargs:
-  revision: 4bb6404fdc6cacfda99d4ac4205087b89d32030c
-dataset_name: full
+  data_files:
+    train: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--google-research-datasets--mbpp/snapshots/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/train-00000-of-00001.parquet
+    validation: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--google-research-datasets--mbpp/snapshots/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/validation-00000-of-00001.parquet
+    test: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--google-research-datasets--mbpp/snapshots/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/test-00000-of-00001.parquet
+    prompt: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--google-research-datasets--mbpp/snapshots/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/prompt-00000-of-00001.parquet
+dataset_name: null
 unsafe_code: true
 output_type: generate_until
 test_split: test

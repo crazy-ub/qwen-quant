@@ -2,3 +2,10 @@
 "description": "以下是关于马克思主义理论的单项选择题，请直接给出正确答案的选项。\n\n"
 "include": "_default_template_yaml"
 "task": "cmmlu_marxist_theory"
+
+dataset_path: csv
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    dev: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/dev/marxist_theory.csv
+    test: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/test/marxist_theory.csv

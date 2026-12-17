@@ -1,7 +1,8 @@
 task: humaneval
-dataset_path: openai/openai_humaneval
+dataset_path: parquet
 dataset_kwargs:
-  revision: 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544
+  data_files:
+    test: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--openai--openai_humaneval/snapshots/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544/openai_humaneval/test-00000-of-00001.parquet
 unsafe_code: true
 output_type: generate_until
 test_split: test

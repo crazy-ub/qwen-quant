@@ -1,10 +1,12 @@
 tag:
   - math_word_problems
 task: gsm8k
-dataset_path: openai/gsm8k
+dataset_path: parquet
 dataset_kwargs:
-  revision: 740312add88f781978c0658806c59bc2815b9866
-dataset_name: main
+  data_files:
+    train: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--openai--gsm8k/snapshots/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet
+    test: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--openai--gsm8k/snapshots/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet
+dataset_name: null
 output_type: generate_until
 training_split: train
 fewshot_split: train

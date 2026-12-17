@@ -1,8 +1,9 @@
 include: minerva_math_algebra.yaml
 task: minerva_math500
 dataset_name: default
-dataset_path: HuggingFaceH4/MATH-500
+dataset_path: json
 dataset_kwargs:
-  revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+  data_files:
+    test: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--HuggingFaceH4--MATH-500/snapshots/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl
 training_split: null
 test_split: test

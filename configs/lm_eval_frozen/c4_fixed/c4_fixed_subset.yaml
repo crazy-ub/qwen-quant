@@ -1,0 +1,21 @@
+task: c4_fixed_subset
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    validation: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--allenai--c4/snapshots/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/c4-validation.00000-of-00008.json.gz
+  verification_mode: no_checks
+output_type: loglikelihood_rolling
+validation_split: validation
+doc_to_text: ""
+doc_to_target: !function preprocess_c4.c4_detokenizer
+process_results: !function preprocess_c4.process_results
+should_decontaminate: true
+doc_to_decontamination_query: "{{page}}"
+metric_list:
+  - metric: word_perplexity
+  - metric: byte_perplexity
+  - metric: bits_per_byte
+metadata:
+  version: 0.0
+  fixed_subset_size: 1024

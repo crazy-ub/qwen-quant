@@ -2,3 +2,10 @@
 "description": "以下是关于现代汉语的单项选择题，请直接给出正确答案的选项。\n\n"
 "include": "_default_template_yaml"
 "task": "cmmlu_modern_chinese"
+
+dataset_path: csv
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    dev: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/dev/modern_chinese.csv
+    test: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/test/modern_chinese.csv

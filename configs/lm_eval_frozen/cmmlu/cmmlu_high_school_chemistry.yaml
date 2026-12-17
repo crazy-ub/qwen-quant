@@ -2,3 +2,10 @@
 "description": "以下是关于高中化学的单项选择题，请直接给出正确答案的选项。\n\n"
 "include": "_default_template_yaml"
 "task": "cmmlu_high_school_chemistry"
+
+dataset_path: csv
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    dev: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/dev/high_school_chemistry.csv
+    test: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/test/high_school_chemistry.csv

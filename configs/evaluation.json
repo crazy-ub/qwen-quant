@@ -10,7 +10,7 @@
   },
   "tasks": {
     "language_modeling": ["wikitext", "c4_fixed_subset"],
-    "knowledge_reasoning": ["mmlu_pro"],
+    "knowledge_reasoning": ["leaderboard_mmlu_pro"],
     "chinese": ["ceval-valid", "cmmlu"],
     "instruction_following": ["ifeval"],
     "math": ["gsm8k", "minerva_math500"],
@@ -18,6 +18,7 @@
     "long_context": ["ruler"]
   },
   "limits": null,
+  "batch_size": 16,
   "dataset_revisions": {
     "wikitext": {"dataset": "EleutherAI/wikitext_document_level", "revision": "647234772b9554e208af6c826f23b99e3cac88c8"},
     "mmlu_pro": {"dataset": "TIGER-Lab/MMLU-Pro", "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be"},

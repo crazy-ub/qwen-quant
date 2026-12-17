@@ -1,6 +1,8 @@
-dataset_path: TIGER-Lab/MMLU-Pro # a copy of `cais/leaderboard_mmlu` with no auxiliary_train split
+dataset_path: parquet
 dataset_kwargs:
-  revision: b189ec765aa7ed75c8acfea42df31fdae71f97be
+  data_files:
+    validation: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--TIGER-Lab--MMLU-Pro/snapshots/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet
+    test: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--TIGER-Lab--MMLU-Pro/snapshots/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
 task: leaderboard_mmlu_pro
 test_split: test
 fewshot_split: validation

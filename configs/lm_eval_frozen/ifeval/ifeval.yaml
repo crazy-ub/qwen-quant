@@ -1,7 +1,8 @@
 task: ifeval
-dataset_path: google/IFEval
+dataset_path: json
 dataset_kwargs:
-  revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+  data_files:
+    train: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--google--IFEval/snapshots/966cd89545d6b6acfd7638bc708b98261ca58e84/ifeval_input_data.jsonl
 dataset_name: null
 output_type: generate_until
 test_split: train
