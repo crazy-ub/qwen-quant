@@ -77,6 +77,73 @@ def fixed_prompts_chart(input_path: Path, output_path: Path) -> None:
     write_svg(output_path, content, width, height)
 
 
+def layer_charts(layers_path: Path, blocks_path: Path, histogram_dir: Path, output_dir: Path) -> None:
+    layers = [json.loads(line) for line in layers_path.read_text().splitlines() if line.strip()]
+    blocks = [json.loads(line) for line in blocks_path.read_text().splitlines() if line.strip()]
+    if not layers:
+        raise ValueError("No layer metrics")
+    ordered = sorted(layers, key=lambda row: row["weight_relative_l2"], reverse=True)[:20]
+    height = 90 + len(ordered) * 34
+    maximum = max(row["weight_relative_l2"] for row in ordered) or 1
+    content = ['<text x="500" y="30" text-anchor="middle" font-family="sans-serif" font-size="20">Top 20 Layers by Weight Relative L2</text>']
+    for index, row in enumerate(ordered):
+        y = 60 + index * 34
+        width = 650 * row["weight_relative_l2"] / maximum
+        content.extend([
+            f'<text x="300" y="{y + 14}" text-anchor="end" font-family="sans-serif" font-size="11">{html.escape(row["layer_name"])}</text>',
+            f'<rect x="310" y="{y}" width="{width:.1f}" height="18" fill="#d62728"/>',
+            f'<text x="{315 + width:.1f}" y="{y + 14}" font-family="sans-serif" font-size="11">{row["weight_relative_l2"]:.5g}</text>',
+        ])
+    write_svg(output_dir / "layer_top20.svg", content, 1000, height)
+
+    heat_layers = sorted(layers, key=lambda row: (row["layer_idx"] is None, row["layer_idx"], row["layer_name"]))
+    metrics = ["weight_relative_l2", "gptq_loss"]
+    maxima = {metric: max(abs(row[metric]) for row in heat_layers) or 1 for metric in metrics}
+    cell_height = 4
+    content = ['<text x="400" y="28" text-anchor="middle" font-family="sans-serif" font-size="18">Layer Error Heatmap</text>']
+    for column, metric in enumerate(metrics):
+        content.append(f'<text x="{250 + column * 260}" y="55" text-anchor="middle" font-family="sans-serif" font-size="12">{metric}</text>')
+    for index, row in enumerate(heat_layers):
+        for column, metric in enumerate(metrics):
+            intensity = min(1, abs(row[metric]) / maxima[metric])
+            color = int(255 - 190 * intensity)
+            x = 120 + column * 260
+            y = 65 + index * cell_height
+            content.append(f'<rect x="{x}" y="{y}" width="240" height="{cell_height}" fill="rgb(255,{color},{color})"/>')
+    write_svg(output_dir / "layer_error_heatmap.svg", content, 800, 85 + len(heat_layers) * cell_height)
+
+    grouped = {}
+    for row in blocks:
+        grouped.setdefault(row["block_idx"], []).append(row["relative_l2"])
+    indexes = sorted(grouped)
+    rows = [{"timestamp": str(index)} for index in indexes]
+    values = [sum(grouped[index]) / len(grouped[index]) for index in indexes]
+    content = ['<text x="400" y="30" text-anchor="middle" font-family="sans-serif" font-size="20">Block Output Drift</text>']
+    content += line_panel(rows, values, 80, "Mean Relative L2", "#9467bd", "")
+    write_svg(output_dir / "block_drift.svg", content, 800, 280)
+
+    rows = [{"timestamp": row["layer_name"]} for row in heat_layers]
+    content = ['<text x="400" y="30" text-anchor="middle" font-family="sans-serif" font-size="20">Layer Quantization Resources</text>']
+    content += line_panel(rows, [row["elapsed_seconds"] for row in heat_layers], 80, "Average Seconds per Layer in Batch", "#1f77b4", "s")
+    content += line_panel(rows, [row["gpu_peak_mb"] for row in heat_layers], 300, "Batch GPU Peak", "#d62728", "MiB")
+    write_svg(output_dir / "layer_resources.svg", content, 800, 480)
+
+    for path in histogram_dir.glob("*.json"):
+        row = json.loads(path.read_text())
+        counts = row["original_counts"]
+        quantized = row["quantized_counts"]
+        peak = max(counts + quantized) or 1
+        content = [f'<text x="400" y="30" text-anchor="middle" font-family="sans-serif" font-size="16">Top-5 Weight Distribution: {html.escape(row["layer"]["layer_name"])}</text>']
+        for index, (original_count, quantized_count) in enumerate(zip(counts, quantized, strict=True)):
+            x = 60 + index * 2.6
+            original_height = 180 * original_count / peak
+            quantized_height = 180 * quantized_count / peak
+            content.append(f'<rect x="{x:.1f}" y="{240 - original_height:.1f}" width="1.3" height="{original_height:.1f}" fill="#1f77b4"/>')
+            content.append(f'<rect x="{x + 1.3:.1f}" y="{240 - quantized_height:.1f}" width="1.3" height="{quantized_height:.1f}" fill="#d62728"/>')
+        content.append('<text x="400" y="270" text-anchor="middle" font-family="sans-serif" font-size="12">Blue: BF16; Red: reconstructed quantized</text>')
+        write_svg(output_dir / f"{path.stem}_histogram.svg", content, 800, 300)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate SVG charts from experiment artifacts")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -86,6 +153,11 @@ def parse_args() -> argparse.Namespace:
     prompts = subparsers.add_parser("fixed-prompts")
     prompts.add_argument("--input", type=Path, required=True)
     prompts.add_argument("--output", type=Path, required=True)
+    diagnostics = subparsers.add_parser("diagnostics")
+    diagnostics.add_argument("--layers", type=Path, required=True)
+    diagnostics.add_argument("--blocks", type=Path, required=True)
+    diagnostics.add_argument("--histogram-dir", type=Path, required=True)
+    diagnostics.add_argument("--output-dir", type=Path, required=True)
     return parser.parse_args()
 
 
@@ -93,9 +165,13 @@ def main() -> None:
     args = parse_args()
     if args.command == "monitor":
         monitor_chart(args.input, args.output)
-    else:
+        print(args.output)
+    elif args.command == "fixed-prompts":
         fixed_prompts_chart(args.input, args.output)
-    print(args.output)
+        print(args.output)
+    else:
+        layer_charts(args.layers, args.blocks, args.histogram_dir, args.output_dir)
+        print(args.output_dir)
 
 
 if __name__ == "__main__":

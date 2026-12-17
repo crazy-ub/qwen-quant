@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from datasets import load_dataset
+from huggingface_hub import hf_hub_download
 from transformers import AutoTokenizer
 
 
@@ -15,24 +16,32 @@ SOURCES = {
         "path": "wikimedia/wikipedia",
         "name": "20231101.zh",
         "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "file": "20231101.zh/train-00000-of-00006.parquet",
+        "format": "parquet",
         "split": "train",
     },
     "en": {
         "path": "allenai/c4",
-        "name": "en",
+        "name": "en.noblocklist",
         "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+        "file": "en.noblocklist/c4-train.00000-of-01024.json.gz",
+        "format": "json",
         "split": "train",
     },
     "math": {
         "path": "nvidia/OpenMathInstruct-2",
         "name": None,
         "revision": "469216e3f46f4dacf476b382e192485ea51a143e",
+        "file": "data/train-00000-of-00032.parquet",
+        "format": "parquet",
         "split": "train",
     },
     "code": {
         "path": "bigcode/the-stack-smol",
-        "name": None,
+        "name": "python",
         "revision": "4a6938ce94446f324c6629e7de00ac591710044b",
+        "file": "data/python/data.json",
+        "format": "json",
         "split": "train",
     },
 }
@@ -84,10 +93,15 @@ def domain_samples(
     seen_hashes: set[str],
 ) -> tuple[list[dict], dict]:
     source = SOURCES[domain]
-    stream = load_dataset(
-        source["path"],
-        name=source["name"],
+    local_file = hf_hub_download(
+        repo_id=source["path"],
+        repo_type="dataset",
         revision=source["revision"],
+        filename=source["file"],
+    )
+    stream = load_dataset(
+        source["format"],
+        data_files=local_file,
         split=source["split"],
         streaming=True,
     )

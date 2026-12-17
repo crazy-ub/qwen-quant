@@ -1,6 +1,7 @@
 task: mbpp_instruct
 dataset_path: google-research-datasets/mbpp
-dataset_revision: 4bb6404fdc6cacfda99d4ac4205087b89d32030c
+dataset_kwargs:
+  revision: 4bb6404fdc6cacfda99d4ac4205087b89d32030c
 dataset_name: full
 unsafe_code: true
 output_type: generate_until

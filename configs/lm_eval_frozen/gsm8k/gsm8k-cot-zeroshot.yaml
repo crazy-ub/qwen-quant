@@ -2,7 +2,8 @@ tag:
   - math_word_problems
 task: gsm8k_cot_zeroshot
 dataset_path: openai/gsm8k
-dataset_revision: 740312add88f781978c0658806c59bc2815b9866
+dataset_kwargs:
+  revision: 740312add88f781978c0658806c59bc2815b9866
 dataset_name: main
 output_type: generate_until
 training_split: train

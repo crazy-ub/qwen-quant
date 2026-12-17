@@ -1,6 +1,7 @@
 dataset_name: main
 dataset_path: openai/gsm8k
-dataset_revision: 740312add88f781978c0658806c59bc2815b9866
+dataset_kwargs:
+  revision: 740312add88f781978c0658806c59bc2815b9866
 doc_to_target: '{{answer.split(''####'')[-1].strip() if answer is defined else target}}'
 doc_to_text: 'Q: {{question}}
 

@@ -61,7 +61,8 @@ Q1～Q5 统一使用 GPTQ；W4 权重 group-size=128，W8 权重 per-channel；�
 
 ## 监测与产物
 
-- 监测器：`src/qwen_quant/monitor.py`。
+- 系统资源监测器：`src/qwen_quant/monitor.py`；GPTQ 逐层监测：`gptq_monitor.py`；配对 block/logits 诊断：`paired_diagnostics.py`。
+- 逐层 JSONL 包含配置、scale 健康度、权重误差、激活分位数、Hessian、耗时和显存；Top 5 异常层另存分布数据。
 - 已用真实 `nvidia-smi` 采样验证，样本：`logs/monitor_smoke.jsonl`。
 - 每 5 秒记录 GPU 显存、利用率、功耗、温度、SM 时钟，以及主机内存、负载和磁盘空间。
 - 大型 checkpoint、校准数据和原始评测结果保存到 `/nas_data/zhouk/qwen-quant`。

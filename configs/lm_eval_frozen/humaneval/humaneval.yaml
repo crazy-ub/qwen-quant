@@ -1,6 +1,7 @@
 task: humaneval
 dataset_path: openai/openai_humaneval
-dataset_revision: 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544
+dataset_kwargs:
+  revision: 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544
 unsafe_code: true
 output_type: generate_until
 test_split: test

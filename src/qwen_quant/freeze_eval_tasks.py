@@ -44,7 +44,11 @@ def main() -> None:
         source = source_root / relative_path
         destination = args.output / relative_path
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(source, destination)
+        shutil.copytree(
+            source,
+            destination,
+            ignore=shutil.ignore_patterns("multilingual", "__pycache__"),
+        )
         changed = []
         for path in destination.rglob("*"):
             if path.suffix not in {".yaml", ".yml", ""} or not path.is_file():
@@ -59,7 +63,8 @@ def main() -> None:
                 dataset = line.split(":", 1)[1].split("#", 1)[0].strip().strip("\"'")
                 revision = REVISIONS.get(dataset)
                 if revision is not None:
-                    output_lines.append(f"dataset_revision: {revision}")
+                    output_lines.append("dataset_kwargs:")
+                    output_lines.append(f"  revision: {revision}")
                     revised = True
             if not revised:
                 continue

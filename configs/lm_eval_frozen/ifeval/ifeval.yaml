@@ -1,6 +1,7 @@
 task: ifeval
 dataset_path: google/IFEval
-dataset_revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+dataset_kwargs:
+  revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
 dataset_name: null
 output_type: generate_until
 test_split: train

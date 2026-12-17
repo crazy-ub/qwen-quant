@@ -1,7 +1,11 @@
 task: wikitext
-dataset_path: EleutherAI/wikitext_document_level
-dataset_revision: 647234772b9554e208af6c826f23b99e3cac88c8
-dataset_name: wikitext-2-raw-v1
+dataset_path: parquet
+dataset_kwargs:
+  data_files:
+    train: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--EleutherAI--wikitext_document_level/snapshots/647234772b9554e208af6c826f23b99e3cac88c8/wikitext-2-raw-v1/wikitext-2-raw-v1-train.parquet
+    validation: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--EleutherAI--wikitext_document_level/snapshots/647234772b9554e208af6c826f23b99e3cac88c8/wikitext-2-raw-v1/wikitext-2-raw-v1-validation.parquet
+    test: /nas_data/zhouk/qwen-quant/hf_cache/hub/datasets--EleutherAI--wikitext_document_level/snapshots/647234772b9554e208af6c826f23b99e3cac88c8/wikitext-2-raw-v1/wikitext-2-raw-v1-test.parquet
+dataset_name: null
 output_type: loglikelihood_rolling
 training_split: train
 validation_split: validation

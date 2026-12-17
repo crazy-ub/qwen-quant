@@ -1,5 +1,6 @@
 dataset_path: ceval/ceval-exam
-dataset_revision: 617524a00b307ff6f9933702f724131fe12ca7ce
+dataset_kwargs:
+  revision: 617524a00b307ff6f9933702f724131fe12ca7ce
 validation_split: val
 fewshot_split: dev
 fewshot_config:

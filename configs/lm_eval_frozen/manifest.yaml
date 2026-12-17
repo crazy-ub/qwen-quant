@@ -8,10 +8,12 @@ mmlu_pro:
   - leaderboard/mmlu_pro/mmlu_pro.yaml
 ceval-valid:
   source: ceval
-  revised_configs: []
+  revised_configs:
+  - ceval/_default_ceval_yaml
 cmmlu:
   source: cmmlu
-  revised_configs: []
+  revised_configs:
+  - cmmlu/_default_template_yaml
 ifeval:
   source: ifeval
   revised_configs:

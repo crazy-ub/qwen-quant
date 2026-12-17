@@ -11,8 +11,9 @@ import torch
 from compressed_tensors.quantization import QuantizationArgs, QuantizationScheme
 from datasets import Dataset
 from llmcompressor import oneshot
-from llmcompressor.modifiers.gptq import GPTQModifier
 from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration, set_seed
+
+from qwen_quant.gptq_monitor import MonitoredGPTQModifier
 
 
 CONFIGS = {
@@ -33,6 +34,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--num-samples", type=int, default=512)
     parser.add_argument("--sequence-length", type=int, default=2048)
+    parser.add_argument("--monitor-dir", default="/nas_data/zhouk/qwen-quant/monitoring")
     return parser.parse_args()
 
 
@@ -63,7 +65,7 @@ def load_tokens(path: Path, count: int, sequence_length: int) -> Dataset:
     return Dataset.from_list(rows)
 
 
-def build_recipe(config: dict) -> GPTQModifier:
+def build_recipe(config: dict) -> MonitoredGPTQModifier:
     weights = QuantizationArgs(
         num_bits=config["weight_bits"],
         type="int",
@@ -86,7 +88,7 @@ def build_recipe(config: dict) -> GPTQModifier:
         weights=weights,
         input_activations=input_activations,
     )
-    return GPTQModifier(
+    return MonitoredGPTQModifier(
         config_groups={"group_0": scheme},
         ignore=["lm_head", "re:.*visual.*", "re:^mtp.*"],
     )
@@ -120,6 +122,8 @@ def main() -> None:
     )
     processor = AutoProcessor.from_pretrained(args.model, local_files_only=True)
     recipe = build_recipe(config)
+    monitor_dir = Path(args.monitor_dir) / output.name
+    recipe.set_monitoring(monitor_dir / "layers.jsonl", output.name)
     run_metadata = {
         "config_id": args.config,
         "config": config,
@@ -130,6 +134,7 @@ def main() -> None:
         "num_samples": args.num_samples,
         "sequence_length": args.sequence_length,
         "algorithm": "GPTQ",
+        "monitoring_dir": str(monitor_dir),
         "quantization_tool": "llmcompressor==0.15.0",
         "started_at": started_at.isoformat(),
         "status": "running",
