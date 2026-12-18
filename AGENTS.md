@@ -16,7 +16,7 @@
 - 阶段 0 已完成，报告为 `stage_report/stage0.md`。
 - 阶段 1 正在进行：固定 prompt 和完整 WikiText2 已完成；完整 WikiText2 word PPL 为 9.6059。
 - GSM8K 已完成：strict-match 61.71%，flexible-extract 42.00%；解析差异待分析。
-- MMLU-Pro 首轮完成，但 acc 仅 12.43%，chat template 开启 thinking 导致 loglikelihood 格式异常；正在物理 2 号卡运行 128 条非思考对照。C4 固定 1024 条子集已完成，word PPL 为 24.7503。
+- MMLU-Pro 首轮 acc 12.43%，128 条非思考对照仍仅 13.28%，thinking 不是唯一根因；正在物理 2 号卡运行不使用 chat template 的 128 条对照。C4 固定 1024 条子集已完成，word PPL 为 24.7503。
 - 校准小样本的中文、英文、数学已成功；代码域使用 ModelScope `AI-ModelScope/starcoderdata` 固定 revision，分片 SHA256 已验证，代码小样本已成功生成 2048-token 序列。
 - MATH-500 已完成：math_verify 38.40%，exact_match 16.80%；首次缺少 math 依赖的失败日志已保留，tmux 重跑成功。
 - IFEval 首次缺少 `langdetect`，第二、三次遇到显存不足；等待 MMLU 非思考对照结束后在物理 2 号卡重跑。当前只使用物理 2 号卡，不使用物理 3 号卡。

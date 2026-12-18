@@ -1,0 +1,20 @@
+model: vllm
+model_args:
+  pretrained: /nas_data/models/Qwen/Qwen3.5-9B
+  dtype: bfloat16
+  tensor_parallel_size: 1
+  max_model_len: 8192
+  gpu_memory_utilization: 0.85
+  language_model_only: true
+  enable_prefix_caching: false
+  chat_template_args:
+    enable_thinking: false
+tasks:
+  - leaderboard_mmlu_pro
+include_path: configs/lm_eval_frozen
+apply_chat_template: true
+limit: 128
+batch_size: 16
+seed: 42
+log_samples: true
+output_path: /nas_data/zhouk/qwen-quant/evaluation/accuracy_raw/bf16_mmlu_pro_nonthink128_run3
