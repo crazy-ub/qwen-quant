@@ -19,7 +19,7 @@
 - MMLU-Pro 首轮 acc 12.43%，非思考对照 13.28%，无 chat template 对照 40.62%；few-shot 对话格式是主要异常来源，完整 loglikelihood 基线后续不使用 chat template。C4 固定 1024 条子集已完成，word PPL 为 24.7503。
 - 校准小样本的中文、英文、数学已成功；代码域使用 ModelScope `AI-ModelScope/starcoderdata` 固定 revision，分片 SHA256 已验证，代码小样本已成功生成 2048-token 序列。
 - MATH-500 已完成：math_verify 38.40%，exact_match 16.80%；首次缺少 math 依赖的失败日志已保留，tmux 重跑成功。
-- IFEval 首次缺少 `langdetect`，第二、三次遇到显存不足；当前正在物理 2 号卡进行第四次运行。当前只使用物理 2 号卡，不使用物理 3 号卡。
+- IFEval 首次缺少 `langdetect`，第二、三次显存不足，第四次生成完成后缺少 NLTK `punkt_tab`；数据已下载到 NAS，当前在物理 2 号卡进行第五次运行。当前只使用物理 2 号卡，不使用物理 3 号卡。
 - Git 使用 `test` 分支，完成每个阶段或独立部分后提交并通过 SSH 推送。
 
 本文件是持续更新的项目状态入口。每完成一个阶段、重要子任务或关键故障修复，都更新当前状态、产物路径和下一步，不要只更新阶段报告。
