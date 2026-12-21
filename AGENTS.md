@@ -14,7 +14,7 @@
 ## 当前执行状态
 
 - 阶段 0 已完成，报告为 `stage_report/stage0.md`。
-- 阶段 1 正在进行：固定 prompt 和完整 WikiText2 已完成；完整 WikiText2 word PPL 为 9.6059。C-Eval 完整 52 学科已完成，acc/acc_norm 均为 78.45%；CMMLU 正在运行。
+- 阶段 1 正在进行：固定 prompt 和完整 WikiText2 已完成；完整 WikiText2 word PPL 为 9.6059。C-Eval 完整 52 学科已完成，acc/acc_norm 均为 78.45%。CMMLU 首次因 CSV 字段类型推断失败，已为 67 个学科显式声明字段并验证全部 11582 条测试样本，正在用 tmux 重跑。
 - GSM8K 已完成：strict-match 61.71%，flexible-extract 42.00%；解析差异待分析。
 - MMLU-Pro 首轮 acc 12.43%，非思考对照 13.28%，无 chat template 对照 40.62%；few-shot 对话格式是主要异常来源，完整 loglikelihood 基线后续不使用 chat template。C4 固定 1024 条子集已完成，word PPL 为 24.7503。
 - 校准小样本的中文、英文、数学已成功；代码域使用 ModelScope `AI-ModelScope/starcoderdata` 固定 revision，分片 SHA256 已验证，代码小样本已成功生成 2048-token 序列。

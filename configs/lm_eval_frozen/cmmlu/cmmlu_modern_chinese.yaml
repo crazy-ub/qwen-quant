@@ -9,3 +9,11 @@ dataset_kwargs:
   data_files:
     dev: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/dev/modern_chinese.csv
     test: /nas_data/zhouk/qwen-quant/datasets/cmmlu/efcc940752ea4a1ea94d2727f11f83858d64fc8e/test/modern_chinese.csv
+  features:
+    'Unnamed: 0': int64
+    Question: string
+    A: string
+    B: string
+    C: string
+    D: string
+    Answer: string
