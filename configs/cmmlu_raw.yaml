@@ -14,4 +14,4 @@ apply_chat_template: false
 batch_size: 16
 seed: 42
 log_samples: true
-output_path: /nas_data/zhouk/qwen-quant/evaluation/accuracy_raw/bf16_cmmlu_full_run2
+output_path: /nas_data/zhouk/qwen-quant/evaluation/accuracy_raw/bf16_cmmlu_full_run3

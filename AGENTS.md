@@ -1,10 +1,12 @@
 # AGENTS.md
 
+> 续跑入口：先阅读根目录 `CHECKPOINT.md`。项目当前处于暂停状态；未经用户明确要求，不要启动新的计算任务。
+
 ## 项目定位
 
 本项目用于 Qwen3.5-9B 的训练后量化（PTQ）实验，目标是在统一模型版本、校准数据、量化流程、评测口径和硬件环境下，比较 BF16 基线与 INT4、INT8、三元权重配置的模型大小、精度、推理性能和稳定性。
 
-当前项目处于**阶段 1 BF16 基线评测**阶段：
+当前项目**暂停于阶段 1 BF16 基线评测**：
 
 - `docs/` 中的三份文档是实验设计、执行和检测依据。
 - `baseline.py` 实现固定 prompt 基线，`calibration.py` 实现校准集生成，`ptq.py` 和 `gptq_monitor.py` 实现带逐层监测的 GPTQ，`paired_diagnostics.py` 实现 BF16/量化模型配对诊断；主 CLI 仍是占位函数。
@@ -14,10 +16,10 @@
 ## 当前执行状态
 
 - 阶段 0 已完成，报告为 `stage_report/stage0.md`。
-- 阶段 1 正在进行：固定 prompt 和完整 WikiText2 已完成；完整 WikiText2 word PPL 为 9.6059。C-Eval 完整 52 学科已完成，acc/acc_norm 均为 78.45%。CMMLU 首次因 CSV 字段类型推断失败，已为 67 个学科显式声明字段并验证全部 11582 条测试样本，正在用 tmux 重跑。
+- 阶段 1 正在进行：固定 prompt 和完整 WikiText2 已完成；完整 WikiText2 word PPL 为 9.6059。C-Eval 完整 52 学科已完成，acc/acc_norm 均为 78.45%。CMMLU 的 CSV 字段问题已修复，但 run2 因显存不足退出，没有有效分数；当前任务已停止，项目暂停，续跑入口为 `CHECKPOINT.md`。
 - GSM8K 已完成：strict-match 61.71%，flexible-extract 42.00%；解析差异待分析。
 - MMLU-Pro 首轮 acc 12.43%，非思考对照 13.28%，无 chat template 对照 40.62%；few-shot 对话格式是主要异常来源，完整 loglikelihood 基线后续不使用 chat template。C4 固定 1024 条子集已完成，word PPL 为 24.7503。
-- 校准小样本的中文、英文、数学已成功；代码域使用 ModelScope `AI-ModelScope/starcoderdata` 固定 revision，分片 SHA256 已验证，代码小样本已成功生成 2048-token 序列。
+- 正式校准集尚未生成。代码域使用 ModelScope `AI-ModelScope/starcoderdata` 固定 revision，分片 SHA256 已验证，代码小样本已落盘；中文、英文、数学小样本曾生成但未落盘，续跑时统一重新生成。
 - MATH-500 已完成：math_verify 38.40%，exact_match 16.80%；首次缺少 math 依赖的失败日志已保留，tmux 重跑成功。
 - IFEval 第五次运行完成：prompt-level strict 26.06%，prompt-level loose 26.80%，instruction-level strict 40.41%，instruction-level loose 40.77%。历史依赖、显存和 NLTK 故障日志均已保留。当前只使用物理 2 号卡，不使用物理 3 号卡。
 - Git 使用 `test` 分支，完成每个阶段或独立部分后提交并通过 SSH 推送。
